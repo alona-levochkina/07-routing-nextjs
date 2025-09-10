@@ -1,10 +1,12 @@
 import axios, { type AxiosResponse } from "axios";
 import type { Note, CreateNoteData } from "@/types/note";
+import { Category } from "@/components/TagsMenu/TagsMenu";
 
 export interface FetchNotesParams {
   page?: number;
   perPage?: number;
   search?: string;
+  tag?: string;
 }
 
 export interface FetchNotesResponse {
@@ -32,20 +34,25 @@ const api = axios.create({
 export const fetchNotes = async (
   params: FetchNotesParams = {}
 ): Promise<FetchNotesResponse> => {
-  const { page = 1, perPage = 12, search } = params;
+  const { page = 1, perPage = 12, search, tag } = params;
 
-  const queryParams = new URLSearchParams({
-    page: page.toString(),
-    perPage: perPage.toString(),
-  });
+  const queryParams: Record<string, string | number> = {
+    page,
+    perPage,
+  };
 
   if (search && search.trim()) {
-    queryParams.append("search", search.trim());
+    queryParams.search = search.trim();
   }
 
-  const response: AxiosResponse<FetchNotesResponse> = await api.get(
-    `/notes?${queryParams}`
-  );
+  if (tag) {
+    queryParams.tag = tag;
+  }
+
+  const response: AxiosResponse<FetchNotesResponse> = await api.get("/notes", {
+    params: queryParams,
+  });
+
   return response.data;
 };
 
@@ -67,4 +74,14 @@ export const deleteNote = async (noteId: string): Promise<Note> => {
     `/notes/${noteId}`
   );
   return response.data.note;
+};
+
+export const getCategories = async (): Promise<Category[]> => {
+  return [
+    { id: "todo", name: "Todo" },
+    { id: "work", name: "Work" },
+    { id: "personal", name: "Personal" },
+    { id: "meeting", name: "Meeting" },
+    { id: "shopping", name: "Shopping" },
+  ];
 };

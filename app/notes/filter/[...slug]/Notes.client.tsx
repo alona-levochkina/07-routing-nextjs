@@ -11,7 +11,11 @@ import NoteList from "@/components/NoteList/NoteList";
 import Modal from "@/components/Modal/Modal";
 import NoteForm from "@/components/NoteForm/NoteForm";
 
-export default function NotesPage() {
+interface NotesClientProps {
+  tag?: string,
+}
+
+export default function NotesPage({ tag }: NotesClientProps) {
   const [currentPage, setCurrentPage] = useState(1);
   const [searchTerm, setSearchTerm] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -23,11 +27,12 @@ export default function NotesPage() {
     isError,
     error,
   } = useQuery({
-    queryKey: ["notes", currentPage, debouncedSearchTerm],
+    queryKey: ["notes", tag ?? 'all', currentPage, debouncedSearchTerm],
     queryFn: () =>
       fetchNotes({
         page: currentPage,
         search: debouncedSearchTerm || undefined,
+        tag,
       }),
     placeholderData: (previousData) => previousData,
     staleTime: 30000,

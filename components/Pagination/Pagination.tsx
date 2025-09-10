@@ -30,16 +30,16 @@ export default function Pagination({
       forcePage={currentPage - 1}
       onPageChange={handlePageClick}
       containerClassName={css.pagination}
-      pageClassName={css.pageItem}
-      pageLinkClassName={css.pageLink}
-      previousClassName={css.pageItem}
-      previousLinkClassName={css.pageLink}
-      nextClassName={css.pageItem}
-      nextLinkClassName={css.pageLink}
+      pageClassName={css.pagination}
+      pageLinkClassName={css.pagination}
+      previousClassName={css.pagination}
+      previousLinkClassName={css.pagination}
+      nextClassName={css.pagination}
+      nextLinkClassName={css.pagination}
       activeClassName={css.active}
-      disabledClassName={css.disabled}
-      breakClassName={css.pageItem}
-      breakLinkClassName={css.pageLink}
+      disabledClassName={css.pagination}
+      breakClassName={css.pagination}
+      breakLinkClassName={css.pagination}
       marginPagesDisplayed={2}
       pageRangeDisplayed={5}
     />

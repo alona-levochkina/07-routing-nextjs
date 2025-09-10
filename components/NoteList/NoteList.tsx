@@ -42,13 +42,17 @@ export default function NoteList({ notes }: NoteListProps) {
           <div className={css.footer}>
             <span className={css.tag}>{note.tag}</span>
             <div>
-              <Link href={`/notes/${note.id}`} className={css.link}>View details</Link>            <button
-              className={css.button}
-              onClick={() => handleDelete(note.id)}
-              disabled={deleteMutation.isPending}>
-              {deleteMutation.isPending ? "Deleting..." : "Delete"}
+              <Link href={`/notes/${note.id}`} className={css.link}>
+                View details
+              </Link>{" "}
+              <button
+                className={css.button}
+                onClick={() => handleDelete(note.id)}
+                disabled={deleteMutation.isPending}
+              >
+                {deleteMutation.isPending ? "Deleting..." : "Delete"}
               </button>
-              </div>
+            </div>
           </div>
         </li>
       ))}
