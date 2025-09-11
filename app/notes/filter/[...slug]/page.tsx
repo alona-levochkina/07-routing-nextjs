@@ -14,7 +14,7 @@ export default async function FilteredNotesPage({ params }: FilteredNotesPagePro
   const queryClient = new QueryClient();
 
   const { slug } = await params;
-  const category = slug[0] === 'all' ? undefined : slug[0];
+  const category = slug[0] === 'All' ? undefined : slug[0];
 
   await queryClient.prefetchQuery({
     queryKey: ['notes', category, 1],
