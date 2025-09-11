@@ -1,6 +1,5 @@
 import axios, { type AxiosResponse } from "axios";
 import type { Note, CreateNoteData } from "@/types/note";
-import { Category } from "@/components/TagsMenu/TagsMenu";
 
 export interface FetchNotesParams {
   page?: number;
@@ -11,10 +10,7 @@ export interface FetchNotesParams {
 
 export interface FetchNotesResponse {
   notes: Note[];
-  page: number;
-  perPage: number;
   totalPages: number;
-  totalItems: number;
 }
 
 export interface NoteResponse {
@@ -74,14 +70,4 @@ export const deleteNote = async (noteId: string): Promise<Note> => {
     `/notes/${noteId}`
   );
   return response.data.note;
-};
-
-export const getCategories = async (): Promise<Category[]> => {
-  return [
-    { id: "todo", name: "Todo" },
-    { id: "work", name: "Work" },
-    { id: "personal", name: "Personal" },
-    { id: "meeting", name: "Meeting" },
-    { id: "shopping", name: "Shopping" },
-  ];
 };

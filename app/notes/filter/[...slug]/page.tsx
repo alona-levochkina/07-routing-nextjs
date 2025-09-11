@@ -18,7 +18,7 @@ export default async function FilteredNotesPage({ params }: FilteredNotesPagePro
 
   await queryClient.prefetchQuery({
     queryKey: ['notes', category, 1],
-    queryFn: () => fetchNotes({ page: 1 }),
+    queryFn: () => fetchNotes({ page: 1, tag: category }),
   });
 
   return (

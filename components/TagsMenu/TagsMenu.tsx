@@ -3,11 +3,8 @@
 import css from "./TagsMenu.module.css";
 import { useState } from "react";
 import Link from "next/link";
+import { Category } from "@/types/category";
 
-export interface Category {
-  id: string;
-  name: string;
-}
 
 type Props = {
   categories: Category[];
@@ -25,7 +22,7 @@ const TagsMenu = ({ categories }: Props) => {
       {isOpen && (
         <ul className={css.menuList}>
           <li className={css.menuItem}>
-            <Link href={`/notes/filter/all`} onClick={toggle} className={css.menuLink}>
+            <Link href={`/notes/filter/All`} onClick={toggle} className={css.menuLink}>
               All notes
             </Link>
           </li>

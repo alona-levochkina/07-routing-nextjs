@@ -1,7 +1,8 @@
 import Link from "next/link";
 import css from "./Header.module.css";
-import { getCategories } from "@/lib/api";
 import TagsMenu from "../TagsMenu/TagsMenu";
+import { getCategories } from "@/lib/api/categories";
+
 
 const Header = async () => {
     const categories = await getCategories();

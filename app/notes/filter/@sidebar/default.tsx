@@ -1,14 +1,19 @@
 import Link from 'next/link';
-import { getCategories } from '@/lib/api';
 import css from './SidebarNotes.module.css'
 
 const NotesSidebar = async () => {
-  const categories = await getCategories();
+ const categories = [
+    { id: "todo", name: "Todo" },
+    { id: "work", name: "Work" },
+    { id: "personal", name: "Personal" },
+    { id: "meeting", name: "Meeting" },
+    { id: "shopping", name: "Shopping" },
+  ];
 
   return (
     <ul className={css.menuList}>
       <li className={css.menuItem}>
-        <Link href={`/notes/filter/all`} className={css.menuLink}>All notes</Link>
+        <Link href={`/notes/filter/All`} className={css.menuLink}>All notes</Link>
       </li>
       {categories.map((category) => (
         <li key={category.id}>
@@ -20,3 +25,4 @@ const NotesSidebar = async () => {
 };
 
 export default NotesSidebar;
+
